@@ -116,4 +116,26 @@ describe('useAgenticStream', () => {
     expect(result.current.toolCalls[0].status).toBe('executing');
     expect(result.current.status).toBe('streaming');
   });
+
+  it('aborts active stream with reason and sets status to aborted', () => {
+    const { result } = renderHook(() => useAgenticStream());
+
+    act(() => {
+      const signal = result.current.startStream();
+      expect(signal.aborted).toBe(false);
+      result.current.feedChunk({ type: 'token', content: 'Partial response' });
+    });
+
+    expect(result.current.isStreaming).toBe(true);
+    expect(result.current.status).toBe('streaming');
+
+    act(() => {
+      result.current.abortStream('User pressed cancel');
+    });
+
+    expect(result.current.isStreaming).toBe(false);
+    expect(result.current.status).toBe('aborted');
+    expect(result.current.error?.message).toBe('User pressed cancel');
+    expect(result.current.tokens).toBe('Partial response');
+  });
 });

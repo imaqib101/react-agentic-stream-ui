@@ -247,6 +247,36 @@ function AgentChatViewport() {
 
 ---
 
+### 9. `AgentStatusBar` (or `StreamStatusBar`)
+Unified status header and lifecycle control bar rendering agent execution state (`idle`, `streaming`, `awaiting_approval`, `completed`, `error`, `aborted`), step badges, active/waiting tool metrics, token stats, and built-in stop / retry / reset buttons:
+
+```tsx
+import { AgentStatusBar, useAgenticStream } from '@imaqib101/react-agentic-stream-ui';
+
+function CopilotControlHeader() {
+  const stream = useAgenticStream();
+
+  return (
+    <AgentStatusBar
+      status={stream.status}
+      isStreaming={stream.isStreaming}
+      stepCount={stream.stepCount}
+      toolCalls={stream.toolCalls}
+      tokens={stream.tokens}
+      error={stream.error}
+      onAbort={() => stream.abortStream('Aborted by user')}
+      onRetry={() => handleRetryPrompt()}
+      onReset={stream.reset}
+      showStepCount={true}
+      showToolSummary={true}
+      showTokenCount={true}
+    />
+  );
+}
+```
+
+---
+
 ## 🧪 Testing & Quality Suite
 
 Tested with **Vitest** and **@testing-library/react**:

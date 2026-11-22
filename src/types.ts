@@ -39,7 +39,7 @@ export interface AgenticStreamState {
   thought: string;
   toolCalls: ToolCallState[];
   isStreaming: boolean;
-  status: 'idle' | 'streaming' | 'awaiting_approval' | 'completed' | 'error';
+  status: 'idle' | 'streaming' | 'awaiting_approval' | 'completed' | 'error' | 'aborted';
   error: Error | null;
   /** Number of completed agent steps (incremented on each `step_finish` chunk). */
   stepCount: number;

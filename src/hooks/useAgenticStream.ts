@@ -7,6 +7,7 @@ type AgenticAction =
   | { type: 'APPROVE_TOOL'; toolCallId: string }
   | { type: 'REJECT_TOOL'; toolCallId: string; reason?: string }
   | { type: 'FINISH_STREAM' }
+  | { type: 'ABORT_STREAM'; reason?: string }
   | { type: 'STREAM_ERROR'; error: Error }
   | { type: 'RESET' };
 
@@ -184,6 +185,14 @@ function agenticStreamReducer(state: AgenticStreamState, action: AgenticAction):
         status: 'completed',
       };
 
+    case 'ABORT_STREAM':
+      return {
+        ...state,
+        isStreaming: false,
+        status: 'aborted',
+        error: action.reason ? new Error(action.reason) : null,
+      };
+
     case 'STREAM_ERROR':
       return {
         ...state,
@@ -233,6 +242,14 @@ export function useAgenticStream(initial?: Partial<AgenticStreamState>) {
     dispatch({ type: 'FINISH_STREAM' });
   }, []);
 
+  const abortStream = useCallback((reason?: string) => {
+    if (abortControllerRef.current) {
+      abortControllerRef.current.abort(reason);
+      abortControllerRef.current = null;
+    }
+    dispatch({ type: 'ABORT_STREAM', reason });
+  }, []);
+
   const reset = useCallback(() => {
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
@@ -248,6 +265,7 @@ export function useAgenticStream(initial?: Partial<AgenticStreamState>) {
     approveTool,
     rejectTool,
     finishStream,
+    abortStream,
     reset,
   };
 }
