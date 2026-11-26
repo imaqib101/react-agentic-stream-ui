@@ -14,3 +14,12 @@ export { consumeAgentStream, type ConsumeAgentStreamOptions, type AgentStreamSou
 export { useStreamAutoScroll, type UseStreamAutoScrollOptions, type UseStreamAutoScrollResult } from './hooks/useStreamAutoScroll';
 export { StreamScrollContainer, type StreamScrollContainerProps } from './components/StreamScrollContainer';
 export { AgentStatusBar, AgentStatusBar as StreamStatusBar, type AgentStatusBarProps } from './components/AgentStatusBar';
+export {
+  usePromptHistory,
+  type UsePromptHistoryOptions,
+  type UsePromptHistoryResult,
+} from './hooks/usePromptHistory';
+export {
+  CopilotPromptInput,
+  type CopilotPromptInputProps,
+} from './components/CopilotPromptInput';
