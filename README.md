@@ -275,6 +275,33 @@ function CopilotControlHeader() {
 }
 ```
 
+### 8. `AgentCitationList` & `useStreamCitations`
+Extract and render grounded search and RAG citations embedded within streaming agent tokens or received as structured metadata.
+
+```tsx
+import {
+  useStreamCitations,
+  AgentCitationList,
+} from '@imaqib101/react-agentic-stream-ui';
+
+function CopilotCitationFeed({ streamText }: { streamText: string }) {
+  const { citations, totalCount } = useStreamCitations(streamText, {
+    autoExtract: true,
+  });
+
+  return (
+    <AgentCitationList
+      citations={citations}
+      layout="compact"
+      title="Verified Sources"
+      collapsible={true}
+      maxVisible={4}
+      onCitationClick={(cite) => console.log('Opened source:', cite.url)}
+    />
+  );
+}
+```
+
 ---
 
 ## 🧪 Testing & Quality Suite

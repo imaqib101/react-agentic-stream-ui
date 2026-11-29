@@ -15,6 +15,7 @@ const initialState: AgenticStreamState = {
   tokens: '',
   thought: '',
   toolCalls: [],
+  citations: [],
   isStreaming: false,
   status: 'idle',
   error: null,
@@ -29,6 +30,7 @@ function agenticStreamReducer(state: AgenticStreamState, action: AgenticAction):
         tokens: '',
         thought: '',
         toolCalls: [],
+        citations: [],
         isStreaming: true,
         status: 'streaming',
         error: null,
@@ -131,6 +133,21 @@ function agenticStreamReducer(state: AgenticStreamState, action: AgenticAction):
             ...state,
             stepCount: state.stepCount + 1,
           };
+
+        case 'citation': {
+          if (!chunk.citation) return state;
+          const cite = chunk.citation;
+          const currentCitations = state.citations || [];
+          const existingIdx = currentCitations.findIndex((c) => c.id === cite.id);
+          const updatedCitations =
+            existingIdx >= 0
+              ? currentCitations.map((c, i) => (i === existingIdx ? { ...c, ...cite } : c))
+              : [...currentCitations, cite];
+          return {
+            ...state,
+            citations: updatedCitations,
+          };
+        }
 
         case 'done':
           return {

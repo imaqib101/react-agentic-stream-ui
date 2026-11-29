@@ -19,9 +19,20 @@ export type StreamChunkType =
   | 'tool_call_delta'
   | 'tool_call_requires_action'
   | 'tool_call_result'
+  | 'citation'
   | 'step_finish'
   | 'error'
   | 'done';
+
+export interface AgentCitation {
+  id: string;
+  number?: number;
+  title: string;
+  url?: string;
+  domain?: string;
+  snippet?: string;
+  isVerified?: boolean;
+}
 
 export interface StreamChunk {
   type: StreamChunkType;
@@ -30,6 +41,7 @@ export interface StreamChunk {
   toolName?: string;
   toolArguments?: string;
   toolResult?: string;
+  citation?: AgentCitation;
   error?: string;
   timestamp?: number;
 }
@@ -38,6 +50,7 @@ export interface AgenticStreamState {
   tokens: string;
   thought: string;
   toolCalls: ToolCallState[];
+  citations?: AgentCitation[];
   isStreaming: boolean;
   status: 'idle' | 'streaming' | 'awaiting_approval' | 'completed' | 'error' | 'aborted';
   error: Error | null;

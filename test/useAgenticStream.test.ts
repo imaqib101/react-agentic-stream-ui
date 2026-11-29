@@ -138,4 +138,53 @@ describe('useAgenticStream', () => {
     expect(result.current.error?.message).toBe('User pressed cancel');
     expect(result.current.tokens).toBe('Partial response');
   });
+
+  it('accumulates streamed citations and updates them correctly', () => {
+    const { result } = renderHook(() => useAgenticStream());
+
+    act(() => {
+      result.current.startStream();
+      result.current.feedChunk({
+        type: 'citation',
+        citation: {
+          id: 'cite-1',
+          number: 1,
+          title: 'React Documentation',
+          url: 'https://react.dev',
+          domain: 'react.dev',
+        },
+      });
+      result.current.feedChunk({
+        type: 'citation',
+        citation: {
+          id: 'cite-2',
+          number: 2,
+          title: 'TypeScript HandBook',
+          url: 'https://typescriptlang.org',
+          domain: 'typescriptlang.org',
+        },
+      });
+    });
+
+    expect(result.current.citations).toHaveLength(2);
+    expect(result.current.citations?.[0].title).toBe('React Documentation');
+    expect(result.current.citations?.[1].title).toBe('TypeScript HandBook');
+
+    // Updating existing citation
+    act(() => {
+      result.current.feedChunk({
+        type: 'citation',
+        citation: {
+          id: 'cite-1',
+          snippet: 'The library for web and native user interfaces',
+          isVerified: true,
+          title: 'React Documentation',
+        },
+      });
+    });
+
+    expect(result.current.citations).toHaveLength(2);
+    expect(result.current.citations?.[0].snippet).toBe('The library for web and native user interfaces');
+    expect(result.current.citations?.[0].isVerified).toBe(true);
+  });
 });

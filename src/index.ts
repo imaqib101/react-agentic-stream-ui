@@ -23,3 +23,18 @@ export {
   CopilotPromptInput,
   type CopilotPromptInputProps,
 } from './components/CopilotPromptInput';
+export {
+  useStreamCitations,
+  extractCitations,
+  parseDomain,
+  type UseStreamCitationsOptions,
+  type UseStreamCitationsResult,
+} from './hooks/useStreamCitations';
+export {
+  AgentCitationCard,
+  type AgentCitationCardProps,
+} from './components/AgentCitationCard';
+export {
+  AgentCitationList,
+  type AgentCitationListProps,
+} from './components/AgentCitationList';
