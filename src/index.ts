@@ -38,3 +38,8 @@ export {
   AgentCitationList,
   type AgentCitationListProps,
 } from './components/AgentCitationList';
+export {
+  AgentFeedbackBar,
+  type AgentFeedbackBarProps,
+  type FeedbackRating,
+} from './components/AgentFeedbackBar';
