@@ -57,3 +57,21 @@ export interface AgenticStreamState {
   /** Number of completed agent steps (incremented on each `step_finish` chunk). */
   stepCount: number;
 }
+
+export type PlanStepStatus = 'pending' | 'in_progress' | 'completed' | 'failed' | 'skipped';
+
+export interface PlanSubstep {
+  id: string;
+  title: string;
+  status: PlanStepStatus;
+}
+
+export interface PlanStep {
+  id: string;
+  title: string;
+  description?: string;
+  status: PlanStepStatus;
+  durationMs?: number;
+  substeps?: PlanSubstep[];
+}
+

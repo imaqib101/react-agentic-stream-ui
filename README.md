@@ -302,6 +302,39 @@ function CopilotCitationFeed({ streamText }: { streamText: string }) {
 }
 ```
 
+### 10. `AgentPlanChecklist` & `useAgentPlan`
+Render structured multi-step execution plans and hierarchical task progress with interactive checkboxes, substeps, execution durations, and progress bars:
+
+```tsx
+import {
+  AgentPlanChecklist,
+  useAgentPlan,
+} from '@imaqib101/react-agentic-stream-ui';
+
+function CopilotPlanTracker() {
+  const { steps, isRunning, progressPercent, advanceStep, failStep } = useAgentPlan({
+    initialSteps: [
+      { id: '1', title: 'Repository code analysis', status: 'completed', durationMs: 420 },
+      { id: '2', title: 'Synthesize TypeScript types', status: 'in_progress' },
+      { id: '3', title: 'Execute verification suite', status: 'pending' },
+    ],
+  });
+
+  return (
+    <AgentPlanChecklist
+      steps={steps}
+      title="Execution Plan"
+      isRunning={isRunning}
+      showProgress={true}
+      interactive={true}
+      onStepClick={(step) => console.log('Selected step:', step.id)}
+      onStepToggle={(id, nextStatus) => console.log(`Step ${id} set to ${nextStatus}`)}
+    />
+  );
+}
+```
+
+
 ---
 
 ## 🧪 Testing & Quality Suite

@@ -43,3 +43,13 @@ export {
   type AgentFeedbackBarProps,
   type FeedbackRating,
 } from './components/AgentFeedbackBar';
+export {
+  useAgentPlan,
+  type UseAgentPlanOptions,
+  type UseAgentPlanResult,
+} from './hooks/useAgentPlan';
+export {
+  AgentPlanChecklist,
+  type AgentPlanChecklistProps,
+} from './components/AgentPlanChecklist';
+
